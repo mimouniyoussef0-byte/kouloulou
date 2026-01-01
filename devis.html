@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>CourtagePro — Devis</title>
+  <link rel="stylesheet" href="/assets/styles.css"/>
+</head>
+<body>
+  <div class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span><span>CourtagePro</span></a>
+      <div class="nav-links">
+        <a class="" href="/">Accueil</a>
+        <a class="active" href="/devis">Demande de devis</a>
+        <a class="" href="/client">Espace client</a>
+        <a class="" href="/artisan">Espace artisan</a>
+        <a class="" href="/admin">Admin</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="/devis">Voir les projets</a>
+        <a class="btn btn-primary" href="/devis">Demander un devis</a>
+      </div>
+    </div>
+  </div>
+
+  
+<div class="container">
+  <div class="split">
+    <div class="card">
+      <h2 class="section-title">Demande de devis</h2>
+      <p class="section-sub">Les demandes sont sauvegardées en base locale.</p>
+
+      <form id="devisForm" class="form">
+        <div><div class="label">Nom *</div><input class="input" name="nom" required></div>
+        <div class="split" style="gap:10px">
+          <div><div class="label">Téléphone *</div><input class="input" name="telephone" required></div>
+          <div><div class="label">Email *</div><input class="input" name="email" type="email" required></div>
+        </div>
+        <div class="split" style="gap:10px">
+          <div><div class="label">Ville / Zone *</div><input class="input" name="ville" required></div>
+          <div>
+            <div class="label">Type de travaux *</div>
+            <select name="typeTravaux" required>
+              <option value="">Choisir…</option>
+              <option>Rénovation</option><option>Plomberie</option><option>Électricité</option>
+              <option>Peinture</option><option>Toiture</option><option>Menuiserie</option><option>Isolation</option><option>Autre</option>
+            </select>
+          </div>
+        </div>
+        <div class="split" style="gap:10px">
+          <div><div class="label">Budget</div><input class="input" name="budget" placeholder="Ex : 6 000 – 10 000 €"></div>
+          <div><div class="label">Délai</div><input class="input" name="delai" placeholder="Ex : sous 1 mois"></div>
+        </div>
+        <div><div class="label">Description *</div><textarea name="description" minlength="10" required></textarea></div>
+        <button class="btn btn-primary" type="submit">Envoyer</button>
+        <div id="formMsg" class="msg"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0">Aperçu</h3>
+      <p class="section-sub">Exemples de projets.</p>
+      <img alt="Rénovation" style="width:100%;height:240px;border-radius:18px;border:1px solid var(--border);object-fit:cover;margin-top:12px"
+        src="https://images.unsplash.com/photo-1562259949-1bfb4e0b9d77?auto=format&fit=crop&w=1600&q=70">
+      <div style="margin-top:12px" class="badge">Astuce : ajoute des photos (V2)</div>
+    </div>
+  </div>
+</div>
+
+
+  <div class="container footer">
+    <div>© 2026 CourtagePro — Base premium (GitHub-ready).</div>
+    <div>⚠️ Auth, matching, messagerie, paiement : on ajoute ensuite.</div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

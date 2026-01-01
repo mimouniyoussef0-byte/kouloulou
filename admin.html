@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>CourtagePro — Admin</title>
+  <link rel="stylesheet" href="/assets/styles.css"/>
+</head>
+<body>
+  <div class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/"><span class="logo" aria-hidden="true"></span><span>CourtagePro</span></a>
+      <div class="nav-links">
+        <a class="" href="/">Accueil</a>
+        <a class="" href="/devis">Demande de devis</a>
+        <a class="" href="/client">Espace client</a>
+        <a class="" href="/artisan">Espace artisan</a>
+        <a class="active" href="/admin">Admin</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="/devis">Voir les projets</a>
+        <a class="btn btn-primary" href="/devis">Demander un devis</a>
+      </div>
+    </div>
+  </div>
+
+  
+<div class="container">
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>
+        <h2 class="section-title">Admin — demandes reçues</h2>
+        <p class="section-sub">Liste des 200 dernières demandes.</p>
+      </div>
+      <a class="btn btn-primary" href="/devis">Créer une demande</a>
+    </div>
+
+    <div style="margin-top:14px;overflow:auto">
+      <table class="table" id="adminTable">
+        <thead><tr><th>Client</th><th>Travaux</th><th>Ville</th><th>Budget</th><th>Date</th></tr></thead>
+        <tbody><tr><td colspan="5" style="color:var(--muted)">Chargement…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+(async function(){
+  const tbody = document.querySelector("#adminTable tbody");
+  try{
+    const res = await fetch("/api/admin/demandes");
+    const json = await res.json();
+    const rows = json.demandes || [];
+    if(!rows.length){
+      tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted)">Aucune demande.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><b>${esc(r.nom||"")}</b><div style="color:var(--muted);font-size:12px">${esc(r.email||"")} • ${esc(r.telephone||"")}</div></td>
+        <td>${esc(r.typeTravaux||"")}</td>
+        <td>${esc(r.ville||"")}</td>
+        <td>${esc(r.budget||"—")}</td>
+        <td>${esc((r.createdAt||"").replace("T"," ").slice(0,16))}</td>
+      </tr>
+    `).join("");
+  }catch(e){
+    tbody.innerHTML = '<tr><td colspan="5" style="color:#b91c1c">Erreur de chargement.</td></tr>';
+  }
+  function esc(s){
+    return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+  }
+})();
+</script>
+
+
+  <div class="container footer">
+    <div>© 2026 CourtagePro — Base premium (GitHub-ready).</div>
+    <div>⚠️ Auth, matching, messagerie, paiement : on ajoute ensuite.</div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
